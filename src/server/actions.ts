@@ -95,6 +95,7 @@ export {
   updateScrollToTopEnabled,
   updateFooterWordmarkEnabled,
   updateFooterWordmarkMobile,
+  updateSnowEnabled,
   updateAnnouncementBanner,
   updateAnnouncementCopy,
   updateMobileNav,

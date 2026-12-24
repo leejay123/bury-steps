@@ -90,8 +90,8 @@ export const SETTINGS_PAGE_GROUPS: SettingsPageGroup[] = [
       {
         href: "/admin/settings/behaviour",
         title: "Site behaviour",
-        description: "Join bar, cookie notice, footer name, the Progress page, clock-in, organiser invites and who gets contact messages.",
-        keywords: "cookie consent contact form invite organiser progress page emergency contact clock-in join bar banner footer big name wordmark",
+        description: "Christmas snow, join bar, cookie notice, footer name, the Progress page, clock-in, organiser invites and who gets contact messages.",
+        keywords: "christmas snow snowflakes holiday cookie consent contact form invite organiser progress page emergency contact clock-in join bar banner footer big name wordmark",
         permission: "permDisplay",
       },
       {

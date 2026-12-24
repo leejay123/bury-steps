@@ -1,6 +1,6 @@
 "use client";
 
-import { updateFooterWordmarkEnabled, updateFooterWordmarkMobile } from "@/server/actions";
+import { updateFooterWordmarkEnabled, updateFooterWordmarkMobile, updateSnowEnabled } from "@/server/actions";
 import { useOptimisticSettingToggle } from "@/hooks/use-optimistic-setting-toggle";
 import { SettingsSwitchSection } from "../settings-page";
 
@@ -38,6 +38,25 @@ export function FooterWordmarkMobileSettings({ enabled }: { enabled: boolean }) 
       onCheckedChange={toggle}
       pending={isPending}
       title="Show the big name on phones"
+    />
+  );
+}
+
+export function SnowSettings({ enabled }: { enabled: boolean }) {
+  const { on, toggle, isPending } = useOptimisticSettingToggle({
+    action: updateSnowEnabled,
+    enabled,
+    formKey: "snowEnabled",
+  });
+
+  return (
+    <SettingsSwitchSection
+      checked={on}
+      description="Snow falls over every page, for everyone. Switch it off after the holidays."
+      id="christmas-snow"
+      onCheckedChange={toggle}
+      pending={isPending}
+      title="Christmas snow"
     />
   );
 }

@@ -1,0 +1,1 @@
+ALTER TABLE "SiteSetting" ADD COLUMN "snowEnabled" BOOLEAN NOT NULL DEFAULT false;

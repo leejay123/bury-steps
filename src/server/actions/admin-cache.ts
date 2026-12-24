@@ -184,6 +184,7 @@ async function resetSiteToDefaultWork(
           scrollToTopEnabled: true,
           footerWordmarkEnabled: true,
           footerWordmarkMobile: true,
+          snowEnabled: false,
           pageTransition: "fade",
           mobileNav: "bottom",
           announcementEnabled: true,

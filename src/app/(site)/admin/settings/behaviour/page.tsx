@@ -12,7 +12,7 @@ import { PlaceholderPreview } from "@/components/placeholder-preview";
 import { AnnouncementSettings } from "./announcement-settings";
 import { AnnouncementCopySettings } from "./announcement-copy-settings";
 import { CookieConsentSettings } from "./cookie-consent-settings";
-import { FooterWordmarkMobileSettings, FooterWordmarkSettings } from "./display-form";
+import { FooterWordmarkMobileSettings, FooterWordmarkSettings, SnowSettings } from "./display-form";
 import { ProgressToggle } from "./progress-toggle";
 import { StoriesToggle } from "./stories-toggle";
 import { OrganiserInviteToggle } from "./organiser-invite-toggle";
@@ -100,6 +100,7 @@ function SettingsView({
       </SettingsSectionGroup>
 
       <SettingsSectionGroup description="Behaviour that applies across the whole site." title="Across the site">
+        <SnowSettings enabled={theme.snowEnabled} />
         <CookieConsentSettings variant={theme.cookieConsentVariant} />
         <FooterWordmarkSettings enabled={theme.footerWordmarkEnabled} />
         {theme.footerWordmarkEnabled ? <FooterWordmarkMobileSettings enabled={theme.footerWordmarkMobile} /> : null}

@@ -12,6 +12,7 @@ import { WalkEssentialsProvider } from "@/components/walk-essentials-context";
 import { WalkWordingProvider } from "@/components/walk-wording-context";
 import { SignedInProvider } from "@/components/signed-in-context";
 import { textSizeCssVars } from "@/lib/text-sizes";
+import { ChristmasSnow } from "@/components/christmas-snow";
 import { ButtonRipple } from "@/components/button-ripple";
 import { HeaderScrollShadow } from "@/components/header-scroll-shadow";
 import { FocusRescue } from "@/components/focus-rescue";
@@ -200,6 +201,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             position="bottom-left"
           />
           <ButtonRipple />
+          {theme.snowEnabled ? <ChristmasSnow /> : null}
           <HeaderScrollShadow />
           <FocusRescue />
           <PlaceholderPreviewBadge />

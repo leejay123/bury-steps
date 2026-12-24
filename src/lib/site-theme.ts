@@ -92,6 +92,8 @@ export type SiteTheme = {
   footerWordmarkEnabled: boolean;
   /** Footer name also on phones (updateFooterWordmarkMobile). */
   footerWordmarkMobile: boolean;
+  /** Falling snow over every page (updateSnowEnabled). */
+  snowEnabled: boolean;
   /** Phone navigation style (updateMobileNav). */
   mobileNav: "bottom" | "menu";
   /** Homepage join strip ("New here? Come for a walk…") — see updateAnnouncementBanner. */
@@ -170,6 +172,7 @@ export function defaultTheme(): SiteTheme {
     scrollToTopEnabled: true,
     footerWordmarkEnabled: true,
     footerWordmarkMobile: true,
+    snowEnabled: false,
     mobileNav: "bottom",
     announcementEnabled: true,
     announcementText: "",
@@ -230,6 +233,7 @@ async function loadSiteTheme(): Promise<SiteTheme> {
       scrollToTopEnabled: true,
       footerWordmarkEnabled: true,
       footerWordmarkMobile: true,
+      snowEnabled: true,
       mobileNav: true,
       announcementEnabled: true,
       announcementText: true,
@@ -298,6 +302,7 @@ async function loadSiteTheme(): Promise<SiteTheme> {
     scrollToTopEnabled: row?.scrollToTopEnabled ?? true,
     footerWordmarkEnabled: row?.footerWordmarkEnabled ?? true,
     footerWordmarkMobile: row?.footerWordmarkMobile ?? true,
+    snowEnabled: row?.snowEnabled ?? false,
     mobileNav: row?.mobileNav === "menu" ? "menu" : "bottom",
     announcementEnabled: row?.announcementEnabled ?? true,
     announcementText: row?.announcementText ?? "",

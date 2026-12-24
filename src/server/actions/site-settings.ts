@@ -465,6 +465,31 @@ async function updateMobileNavWork(
   };
 }
 
+/** Christmas snow over the whole site, on or off. */
+async function updateSnowEnabledWork(
+  _prev: ActionResult | null,
+  formData: FormData,
+): Promise<ActionResult> {
+  const admin = await requireAdmin();
+  if (!admin.permDisplay) return permissionDenied("permDisplay");
+  const enabled = String(formData.get("snowEnabled") ?? "") === "on";
+
+  try {
+    await prisma.siteSetting.upsert({
+      where: { id: SITE_SETTING_ID },
+      create: { id: SITE_SETTING_ID, primaryColor: DEFAULT_PRIMARY_COLOR, snowEnabled: enabled },
+      update: { snowEnabled: enabled },
+    });
+  } catch (err) {
+    return logActionError("updateSnowEnabled", err, "Could not save that setting. Try again.");
+  }
+
+  revalidateTag(HOMEPAGE_CACHE_TAG, { expire: 0 });
+  revalidatePath("/", "layout");
+  revalidatePath("/admin/settings/behaviour");
+  return { ok: true, message: enabled ? "Let it snow! Snow is on." : "Snow is off." };
+}
+
 async function updateFooterWordmarkMobileWork(
   _prev: ActionResult | null,
   formData: FormData,
@@ -1605,6 +1630,7 @@ export const updateAnnouncementBanner = guardForm("organiser", pass, readPass, u
 export const updateAnnouncementCopy = guardForm("organiser", pass, readPass, updateAnnouncementCopyWork);
 export const updateMobileNav = guardForm("organiser", pass, readPass, updateMobileNavWork);
 export const updateFooterWordmarkMobile = guardForm("organiser", pass, readPass, updateFooterWordmarkMobileWork);
+export const updateSnowEnabled = guardForm("organiser", pass, readPass, updateSnowEnabledWork);
 export const updateFooterWordmarkEnabled = guardForm("organiser", pass, readPass, updateFooterWordmarkEnabledWork);
 export const updatePageTopStyle = guardForm("organiser", pass, readPass, updatePageTopStyleWork);
 export const updateSiteFont = guardForm(

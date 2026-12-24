@@ -363,6 +363,8 @@ model SiteSetting {
   footerWordmarkEnabled       Boolean  @default(true)
   /// When false, the footer name is hidden on phones (still shows on wider screens).
   footerWordmarkMobile        Boolean  @default(true)
+  /// Settings → Site behaviour → Christmas snow (src/components/christmas-snow.tsx).
+  snowEnabled                 Boolean  @default(false)
   /// Settings → Branding → Page tops: "plain", "grey", "big" or "dark".
   pageTopStyle                String   @default("plain")
   /// Settings → Branding → Dashboard design: "1"–"4" (Efferd dashboards).
